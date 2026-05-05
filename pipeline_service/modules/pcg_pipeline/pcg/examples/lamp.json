@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "root": "lamp",
+  "nodes": {
+    "lamp":   {"op": "join", "children": ["base", "stem", "shade"]},
+    "base":   {"op": "primitive", "shape": "cylinder",
+               "radius": 0.18, "height": 0.04, "position": [0, 0.02, 0],
+               "material": {"color": "#222222", "roughness": 0.4, "metalness": 0.7}},
+    "stem":   {"op": "primitive", "shape": "cylinder",
+               "radius": 0.015, "height": 0.6, "position": [0, 0.34, 0],
+               "material": {"color": "#333333", "roughness": 0.4, "metalness": 0.7}},
+    "shade":  {"op": "primitive", "shape": "cone",
+               "radius": 0.2, "height": 0.25, "position": [0, 0.77, 0],
+               "material": {"color": "#f5e9c7", "roughness": 0.8, "metalness": 0.0}}
+  }
+}

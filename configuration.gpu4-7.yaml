@@ -1,0 +1,74 @@
+# API settings
+api:
+  api_title: "404-GEN Three.js Generation Service"
+  host: "0.0.0.0"
+  port: 10009
+  debug: false
+  timeout: null
+  batch_concurrency: 32
+
+# Output settings
+output:
+  save_generated_files: true
+  output_dir: "generated_outputs"
+
+# SGLang server settings (used by run.sh to launch the model)
+sglang:
+  model_path: "Qwen/Qwen3.5-397B-A17B-FP8"   # HuggingFace model ID or local path
+  tp: 4                       # tensor parallelism — number of GPUs
+  port: 30005
+  host: "0.0.0.0"
+  cache_root: "/ephemeral/404-gen-cache"     # large HF/model cache; falls back to /tmp if unavailable
+  mem_fraction_static: 0.80         # fraction of GPU memory reserved for weights + KV cache
+  max_running_requests: 32      # max concurrent requests
+  context_len: 32768                # max context length (tokens)
+  cuda_graph_max_bs: 16      # reduce CUDA graph capture time while keeping batch throughput
+  enable_torch_compile: false    # optional; can increase startup memory pressure
+  nccl_p2p_disable: false           # H200 SXM should use GPU P2P over NVLink/NVSwitch
+  nccl_p2p_level: "NVL"             # prefer NVLink instead of PCIe for NCCL peer traffic
+  disable_cuda_graph: false        # keep CUDA graph enabled
+  deepgemm_min_dim: 2048           # avoid DeepGEMM TMA failures on small Qwen3-VL vision matrices
+  disable_jit_deepgemm: false      # keep DeepGEMM enabled for deterministic batch-invariant ops
+  disable_batch_invariant_mm_deepgemm: false
+  enable_batch_invariant_mm_fallback_variant: false
+  disable_custom_all_reduce: true   # fallback to NCCL; custom AR fails during CUDA graph IPC capture on this runtime
+
+# LLM provider (SGLang only)
+llm:
+  provider: "sglang"
+  sglang_url: "http://127.0.0.1:30005/v1"
+  model_id: "Qwen/Qwen3.5-397B-A17B-FP8"
+  api_key: "sglang-test"
+  temperature: 0.0
+  enable_thinking: false
+  timeout: null
+
+# Render service
+render:
+  port: 85
+  timeout: null
+  managed: true   # false = connect to an already-running render service
+
+# Pipeline behaviour (warmup only — generation knobs live under `pcg`)
+pipeline:
+  warmup_enabled: true
+  warmup_image_path: "warmup/pumpkin.png"
+  warmup_seed: 42
+
+# PCG (procedural-content) generation pipeline knobs
+# Fast defaults: planning stages and critic off, single PCG pass per seed.
+# `candidates` is the outer multi-seed wrapper (PCG run × N + judge selects best).
+pcg:
+  use_decomposition: false
+  use_strategies: false
+  use_selection: false
+  use_critic: true
+  max_iters: 2
+  candidates: 1
+  render_host: "http://127.0.0.1:85"
+  fill_max_tokens: 8000
+  llm_max_tokens: 16000
+  llm_timeout: null
+  image_max_edge: 1024
+  validator_script: "/workspace/tools/validate.js"
+  force_temperature_zero: true   # override per-stage temps so SGLang deterministic mode is honored

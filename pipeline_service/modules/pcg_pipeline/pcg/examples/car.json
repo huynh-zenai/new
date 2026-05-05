@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "root": "car",
+  "nodes": {
+    "car": {
+      "op": "join",
+      "children": ["lower_body", "cabin", "bumper_front", "bumper_rear", "wheels"]
+    },
+    "lower_body": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.78, 0.18, 0.34],
+      "position": [0, 0.17, 0],
+      "material": {"color": "#2c5aa0", "roughness": 0.45, "metalness": 0.15}
+    },
+    "cabin": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.42, 0.18, 0.3],
+      "position": [0.04, 0.35, -0.01],
+      "material": {"color": "#3e6bb5", "roughness": 0.4, "metalness": 0.1}
+    },
+    "bumper_front": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.08, 0.08, 0.3],
+      "position": [0.43, 0.11, 0],
+      "material": {"color": "#1f1f1f", "roughness": 0.7, "metalness": 0.2}
+    },
+    "bumper_rear": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.08, 0.08, 0.3],
+      "position": [-0.43, 0.11, 0],
+      "material": {"color": "#1f1f1f", "roughness": 0.7, "metalness": 0.2}
+    },
+    "wheels": {
+      "op": "repeat",
+      "child": "wheel",
+      "count": 4,
+      "grid": [2, 1, 2],
+      "spacing": [0.56, 0.0, 0.28]
+    },
+    "wheel": {
+      "op": "primitive",
+      "shape": "cylinder",
+      "radius": 0.09,
+      "height": 0.06,
+      "position": [0, 0.09, 0],
+      "rotation": [1.5708, 0, 0],
+      "material": {"color": "#151515", "roughness": 0.85, "metalness": 0.05}
+    }
+  }
+}

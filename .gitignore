@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+generated_outputs/
+input_data/
+.idea/
+.vscode/
+images/
+*.pyc
+.env
+.claude
+CLAUDE.md
+
+# Node deps — rebuilt from package-lock.json by Docker / setup.sh
+node_modules/
+
+# Local PCG run artifacts (logs, intermediate renders)
+logs/go1/

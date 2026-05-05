@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "root": "assembly",
+  "nodes": {
+    "assembly": {
+      "op": "join",
+      "children": ["main_mass", "top_mass", "supports"]
+    },
+    "main_mass": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.48, 0.16, 0.36],
+      "position": [0.0, 0.18, 0.0],
+      "material": {
+        "kind": "standard",
+        "color": "#7a5a3a",
+        "roughness": 0.68,
+        "metalness": 0.02
+      }
+    },
+    "top_mass": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.4, 0.12, 0.22],
+      "position": [0.0, 0.38, -0.04],
+      "material": {
+        "kind": "standard",
+        "color": "#8a6845",
+        "roughness": 0.62,
+        "metalness": 0.02
+      }
+    },
+    "supports": {
+      "op": "symmetry",
+      "child": "support_pair",
+      "axis": "x"
+    },
+    "support_pair": {
+      "op": "repeat",
+      "child": "support",
+      "count": 2,
+      "grid": [1, 1, 2],
+      "spacing": [0.0, 0.0, 0.24]
+    },
+    "support": {
+      "op": "primitive",
+      "shape": "cylinder",
+      "radius": 0.022,
+      "height": 0.36,
+      "position": [0.16, 0.18, 0.0],
+      "material": {
+        "kind": "standard",
+        "color": "#5f442a",
+        "roughness": 0.7,
+        "metalness": 0.0
+      }
+    }
+  }
+}

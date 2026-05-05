@@ -1,0 +1,656 @@
+{
+  "version": "1.0",
+  "root": "unicorn_bus",
+  "nodes": {
+    "unicorn_bus": {
+      "op": "join",
+      "children": [
+        "body_lower",
+        "rounded_roof",
+        "front_face_panel",
+        "front_details",
+        "side_details_pair",
+        "wheel_system",
+        "roof_unicorn",
+        "window_fluff"
+      ]
+    },
+    "body_lower": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.58, 0.34, 1.02],
+      "position": [0, 0.29, 0],
+      "material": {"kind": "physical", "color": "#16b9dc", "roughness": 0.28, "metalness": 0.05, "clearcoat": 0.55}
+    },
+    "rounded_roof": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.34,
+      "position": [0, 0.52, 0],
+      "scale": [0.88, 0.34, 1.5],
+      "material": {"kind": "physical", "color": "#25c8e8", "roughness": 0.22, "metalness": 0.04, "clearcoat": 0.75}
+    },
+    "front_face_panel": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.52, 0.42, 0.04],
+      "position": [0, 0.33, 0.53],
+      "material": {"kind": "physical", "color": "#13accf", "roughness": 0.24, "metalness": 0.05, "clearcoat": 0.6}
+    },
+    "front_details": {
+      "op": "join",
+      "children": [
+        "front_windshield",
+        "front_window_frame_top",
+        "front_window_frame_bottom",
+        "front_window_bar_left",
+        "front_window_bar_right",
+        "front_window_bar_mid",
+        "headlight_left",
+        "headlight_right",
+        "headlight_ring_left",
+        "headlight_ring_right",
+        "indicator_left",
+        "indicator_right",
+        "grille_strips",
+        "bumper_front",
+        "bumper_guard_left",
+        "bumper_guard_right",
+        "front_unicorn_head",
+        "front_unicorn_muzzle",
+        "front_unicorn_eye_left",
+        "front_unicorn_eye_right",
+        "front_mane_pink",
+        "front_mane_magenta",
+        "front_mane_green",
+        "front_mane_yellow",
+        "front_v_trim_left",
+        "front_v_trim_right"
+      ]
+    },
+    "front_windshield": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.39, 0.17, 0.009],
+      "position": [0, 0.43, 0.556],
+      "material": {"color": "#8b70b7", "roughness": 0.18, "metalness": 0.0, "opacity": 0.52, "transparent": true}
+    },
+    "front_window_frame_top": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.43, 0.018, 0.014],
+      "position": [0, 0.526, 0.563],
+      "material": {"kind": "physical", "color": "#b7f6ff", "roughness": 0.18, "metalness": 0.08, "clearcoat": 0.5}
+    },
+    "front_window_frame_bottom": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.43, 0.018, 0.014],
+      "position": [0, 0.334, 0.563],
+      "material": {"kind": "physical", "color": "#0b8eaf", "roughness": 0.2, "metalness": 0.08, "clearcoat": 0.5}
+    },
+    "front_window_bar_left": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.018, 0.18, 0.014],
+      "position": [-0.14, 0.43, 0.564],
+      "material": {"kind": "physical", "color": "#0b8eaf", "roughness": 0.2, "metalness": 0.08, "clearcoat": 0.5}
+    },
+    "front_window_bar_right": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.018, 0.18, 0.014],
+      "position": [0.14, 0.43, 0.564],
+      "material": {"kind": "physical", "color": "#0b8eaf", "roughness": 0.2, "metalness": 0.08, "clearcoat": 0.5}
+    },
+    "front_window_bar_mid": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.014, 0.18, 0.014],
+      "position": [0, 0.43, 0.565],
+      "material": {"kind": "physical", "color": "#0b8eaf", "roughness": 0.2, "metalness": 0.08, "clearcoat": 0.5}
+    },
+    "headlight_left": {
+      "op": "primitive",
+      "shape": "circle",
+      "radius": 0.047,
+      "position": [-0.21, 0.265, 0.568],
+      "material": {"color": "#ffd94a", "emissive": "#ffb21f", "roughness": 0.22, "metalness": 0.0}
+    },
+    "headlight_right": {
+      "op": "primitive",
+      "shape": "circle",
+      "radius": 0.047,
+      "position": [0.21, 0.265, 0.568],
+      "material": {"color": "#ffd94a", "emissive": "#ffb21f", "roughness": 0.22, "metalness": 0.0}
+    },
+    "headlight_ring_left": {
+      "op": "primitive",
+      "shape": "torus",
+      "radius": 0.052,
+      "tube": 0.008,
+      "position": [-0.21, 0.265, 0.574],
+      "material": {"kind": "physical", "color": "#fff4c8", "roughness": 0.18, "metalness": 0.35, "clearcoat": 0.35}
+    },
+    "headlight_ring_right": {
+      "op": "primitive",
+      "shape": "torus",
+      "radius": 0.052,
+      "tube": 0.008,
+      "position": [0.21, 0.265, 0.574],
+      "material": {"kind": "physical", "color": "#fff4c8", "roughness": 0.18, "metalness": 0.35, "clearcoat": 0.35}
+    },
+    "indicator_left": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.025,
+      "position": [-0.275, 0.35, 0.575],
+      "scale": [1, 1, 0.35],
+      "material": {"color": "#ff8d1f", "emissive": "#ff5a00", "roughness": 0.28, "metalness": 0.0}
+    },
+    "indicator_right": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.025,
+      "position": [0.275, 0.35, 0.575],
+      "scale": [1, 1, 0.35],
+      "material": {"color": "#ff8d1f", "emissive": "#ff5a00", "roughness": 0.28, "metalness": 0.0}
+    },
+    "grille_strips": {
+      "op": "repeat",
+      "child": "grille_strip",
+      "count": 6,
+      "grid": [1, 6, 1],
+      "spacing": [0, 0.018, 0],
+      "use_instances": true
+    },
+    "grille_strip": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.13, 0.006, 0.012],
+      "position": [0, 0.213, 0.58],
+      "material": {"kind": "physical", "color": "#b7c4d2", "roughness": 0.25, "metalness": 0.55, "clearcoat": 0.2}
+    },
+    "bumper_front": {
+      "op": "primitive",
+      "shape": "cylinder",
+      "radius": 0.026,
+      "height": 0.55,
+      "position": [0, 0.105, 0.612],
+      "rotation": [0, 0, -1.5708],
+      "material": {"kind": "physical", "color": "#c2c8d1", "roughness": 0.18, "metalness": 0.7, "clearcoat": 0.2}
+    },
+    "bumper_guard_left": {
+      "op": "primitive",
+      "shape": "cylinder",
+      "radius": 0.012,
+      "height": 0.13,
+      "position": [-0.17, 0.12, 0.625],
+      "material": {"kind": "physical", "color": "#c9d0db", "roughness": 0.16, "metalness": 0.72, "clearcoat": 0.2}
+    },
+    "bumper_guard_right": {
+      "op": "primitive",
+      "shape": "cylinder",
+      "radius": 0.012,
+      "height": 0.13,
+      "position": [0.17, 0.12, 0.625],
+      "material": {"kind": "physical", "color": "#c9d0db", "roughness": 0.16, "metalness": 0.72, "clearcoat": 0.2}
+    },
+    "front_unicorn_head": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.072,
+      "position": [0, 0.185, 0.64],
+      "scale": [0.85, 1.05, 0.72],
+      "material": {"kind": "physical", "color": "#dce7f6", "roughness": 0.35, "metalness": 0.02, "clearcoat": 0.25}
+    },
+    "front_unicorn_muzzle": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.035,
+      "position": [0, 0.155, 0.683],
+      "scale": [1.35, 0.75, 0.8],
+      "material": {"kind": "physical", "color": "#c9d5e5", "roughness": 0.45, "metalness": 0.02, "clearcoat": 0.2}
+    },
+    "front_unicorn_eye_left": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.012,
+      "position": [-0.028, 0.205, 0.69],
+      "material": {"color": "#0e1822", "roughness": 0.18, "metalness": 0.0}
+    },
+    "front_unicorn_eye_right": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.012,
+      "position": [0.028, 0.205, 0.69],
+      "material": {"color": "#0e1822", "roughness": 0.18, "metalness": 0.0}
+    },
+    "front_mane_pink": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.03,
+      "position": [-0.045, 0.25, 0.666],
+      "material": {"color": "#ff35c8", "roughness": 0.65, "metalness": 0.0}
+    },
+    "front_mane_magenta": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.027,
+      "position": [-0.012, 0.265, 0.674],
+      "material": {"color": "#ff149a", "roughness": 0.65, "metalness": 0.0}
+    },
+    "front_mane_green": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.025,
+      "position": [0.025, 0.257, 0.668],
+      "material": {"color": "#55e045", "roughness": 0.65, "metalness": 0.0}
+    },
+    "front_mane_yellow": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.022,
+      "position": [0.056, 0.235, 0.66],
+      "material": {"color": "#ffd84d", "roughness": 0.65, "metalness": 0.0}
+    },
+    "front_v_trim_left": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.22, 0.01, 0.012],
+      "position": [-0.094, 0.28, 0.584],
+      "rotation": [0, 0, -0.55],
+      "material": {"kind": "physical", "color": "#097d9c", "roughness": 0.28, "metalness": 0.12, "clearcoat": 0.25}
+    },
+    "front_v_trim_right": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.22, 0.01, 0.012],
+      "position": [0.094, 0.28, 0.584],
+      "rotation": [0, 0, 0.55],
+      "material": {"kind": "physical", "color": "#097d9c", "roughness": 0.28, "metalness": 0.12, "clearcoat": 0.25}
+    },
+    "side_details_pair": {
+      "op": "symmetry",
+      "child": "right_side_details",
+      "axis": "x"
+    },
+    "right_side_details": {
+      "op": "join",
+      "children": [
+        "right_side_window_repeat",
+        "right_window_bar_repeat",
+        "right_lower_trim",
+        "right_roof_gutter",
+        "right_medallion_outer",
+        "right_medallion_inner",
+        "right_medallion_dot_top",
+        "right_medallion_dot_bottom",
+        "right_door_line",
+        "right_door_handle",
+        "right_mirror_arm",
+        "right_mirror_ball",
+        "right_fender_front",
+        "right_fender_rear"
+      ]
+    },
+    "right_side_window_repeat": {
+      "op": "repeat",
+      "child": "right_side_window",
+      "count": 3,
+      "grid": [1, 1, 3],
+      "spacing": [0, 0, 0.23],
+      "use_instances": true
+    },
+    "right_side_window": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.009, 0.16, 0.17],
+      "position": [0.296, 0.43, -0.14],
+      "material": {"color": "#8b70b7", "roughness": 0.18, "metalness": 0.0, "opacity": 0.5, "transparent": true}
+    },
+    "right_window_bar_repeat": {
+      "op": "repeat",
+      "child": "right_window_bar",
+      "count": 4,
+      "grid": [1, 1, 4],
+      "spacing": [0, 0, 0.23],
+      "use_instances": true
+    },
+    "right_window_bar": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.014, 0.18, 0.014],
+      "position": [0.303, 0.43, -0.255],
+      "material": {"kind": "physical", "color": "#0b8eaf", "roughness": 0.2, "metalness": 0.08, "clearcoat": 0.5}
+    },
+    "right_lower_trim": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.014, 0.028, 0.9],
+      "position": [0.306, 0.16, -0.02],
+      "material": {"kind": "physical", "color": "#4b4ab7", "roughness": 0.34, "metalness": 0.12, "clearcoat": 0.35}
+    },
+    "right_roof_gutter": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.014, 0.02, 0.98],
+      "position": [0.306, 0.525, 0],
+      "material": {"kind": "physical", "color": "#b8f4ff", "roughness": 0.16, "metalness": 0.12, "clearcoat": 0.4}
+    },
+    "right_medallion_outer": {
+      "op": "primitive",
+      "shape": "cylinder",
+      "radius": 0.085,
+      "height": 0.012,
+      "position": [0.313, 0.285, -0.22],
+      "rotation": [0, 0, -1.5708],
+      "material": {"kind": "physical", "color": "#c3d4e1", "roughness": 0.2, "metalness": 0.58, "clearcoat": 0.2}
+    },
+    "right_medallion_inner": {
+      "op": "primitive",
+      "shape": "cylinder",
+      "radius": 0.045,
+      "height": 0.014,
+      "position": [0.322, 0.285, -0.22],
+      "rotation": [0, 0, -1.5708],
+      "material": {"kind": "physical", "color": "#8eb6ce", "roughness": 0.28, "metalness": 0.35, "clearcoat": 0.12}
+    },
+    "right_medallion_dot_top": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.018,
+      "position": [0.33, 0.315, -0.22],
+      "material": {"kind": "physical", "color": "#dce7f3", "roughness": 0.2, "metalness": 0.4, "clearcoat": 0.2}
+    },
+    "right_medallion_dot_bottom": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.018,
+      "position": [0.33, 0.255, -0.22],
+      "material": {"kind": "physical", "color": "#dce7f3", "roughness": 0.2, "metalness": 0.4, "clearcoat": 0.2}
+    },
+    "right_door_line": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.012, 0.32, 0.01],
+      "position": [0.309, 0.31, 0.19],
+      "material": {"kind": "physical", "color": "#087e9d", "roughness": 0.3, "metalness": 0.1, "clearcoat": 0.2}
+    },
+    "right_door_handle": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.014, 0.012, 0.045],
+      "position": [0.318, 0.305, 0.265],
+      "material": {"kind": "physical", "color": "#d6e0ea", "roughness": 0.17, "metalness": 0.65, "clearcoat": 0.2}
+    },
+    "right_mirror_arm": {
+      "op": "primitive",
+      "shape": "cylinder",
+      "radius": 0.008,
+      "height": 0.09,
+      "position": [0.34, 0.36, 0.36],
+      "rotation": [0, 0, 1.5708],
+      "material": {"kind": "physical", "color": "#bfc9d5", "roughness": 0.18, "metalness": 0.72, "clearcoat": 0.2}
+    },
+    "right_mirror_ball": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.025,
+      "position": [0.39, 0.36, 0.36],
+      "scale": [0.55, 1, 1],
+      "material": {"kind": "physical", "color": "#c9d3df", "roughness": 0.14, "metalness": 0.75, "clearcoat": 0.25}
+    },
+    "right_fender_front": {
+      "op": "primitive",
+      "shape": "torus",
+      "radius": 0.128,
+      "tube": 0.014,
+      "position": [0.316, 0.16, 0.33],
+      "rotation": [0, 1.5708, 0],
+      "scale": [1, 1, 0.68],
+      "material": {"kind": "physical", "color": "#4a3db4", "roughness": 0.3, "metalness": 0.1, "clearcoat": 0.35}
+    },
+    "right_fender_rear": {
+      "op": "primitive",
+      "shape": "torus",
+      "radius": 0.128,
+      "tube": 0.014,
+      "position": [0.316, 0.16, -0.34],
+      "rotation": [0, 1.5708, 0],
+      "scale": [1, 1, 0.68],
+      "material": {"kind": "physical", "color": "#4a3db4", "roughness": 0.3, "metalness": 0.1, "clearcoat": 0.35}
+    },
+    "wheel_system": {
+      "op": "symmetry",
+      "child": "right_wheel_pair",
+      "axis": "x"
+    },
+    "right_wheel_pair": {
+      "op": "repeat",
+      "child": "right_wheel_assembly",
+      "count": 2,
+      "grid": [1, 1, 2],
+      "spacing": [0, 0, 0.67],
+      "use_instances": false
+    },
+    "right_wheel_assembly": {
+      "op": "join",
+      "children": [
+        "right_tire",
+        "right_rim",
+        "right_hub",
+        "right_spoke_vertical",
+        "right_spoke_horizontal",
+        "right_spoke_diag_a",
+        "right_spoke_diag_b"
+      ]
+    },
+    "right_tire": {
+      "op": "primitive",
+      "shape": "torus",
+      "radius": 0.085,
+      "tube": 0.026,
+      "position": [0.327, 0.13, 0],
+      "rotation": [0, 1.5708, 0],
+      "material": {"color": "#141a20", "roughness": 0.82, "metalness": 0.02}
+    },
+    "right_rim": {
+      "op": "primitive",
+      "shape": "cylinder",
+      "radius": 0.056,
+      "height": 0.026,
+      "position": [0.329, 0.13, 0],
+      "rotation": [0, 0, -1.5708],
+      "material": {"kind": "physical", "color": "#d4dde8", "roughness": 0.16, "metalness": 0.78, "clearcoat": 0.25}
+    },
+    "right_hub": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.027,
+      "position": [0.346, 0.13, 0],
+      "scale": [0.45, 1, 1],
+      "material": {"kind": "physical", "color": "#f0f5fb", "roughness": 0.14, "metalness": 0.8, "clearcoat": 0.25}
+    },
+    "right_spoke_vertical": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.008, 0.086, 0.007],
+      "position": [0.351, 0.13, 0],
+      "material": {"kind": "physical", "color": "#cbd5e2", "roughness": 0.18, "metalness": 0.72, "clearcoat": 0.2}
+    },
+    "right_spoke_horizontal": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.008, 0.007, 0.086],
+      "position": [0.352, 0.13, 0],
+      "material": {"kind": "physical", "color": "#cbd5e2", "roughness": 0.18, "metalness": 0.72, "clearcoat": 0.2}
+    },
+    "right_spoke_diag_a": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.008, 0.078, 0.006],
+      "position": [0.353, 0.13, 0],
+      "rotation": [0.7854, 0, 0],
+      "material": {"kind": "physical", "color": "#cbd5e2", "roughness": 0.18, "metalness": 0.72, "clearcoat": 0.2}
+    },
+    "right_spoke_diag_b": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.008, 0.078, 0.006],
+      "position": [0.354, 0.13, 0],
+      "rotation": [-0.7854, 0, 0],
+      "material": {"kind": "physical", "color": "#cbd5e2", "roughness": 0.18, "metalness": 0.72, "clearcoat": 0.2}
+    },
+    "roof_unicorn": {
+      "op": "join",
+      "children": [
+        "roof_unicorn_body",
+        "roof_unicorn_head",
+        "roof_unicorn_ear_left",
+        "roof_unicorn_ear_right",
+        "roof_horn",
+        "roof_horn_ring_1",
+        "roof_horn_ring_2",
+        "roof_horn_ring_3",
+        "roof_horn_tip",
+        "roof_tail"
+      ]
+    },
+    "roof_unicorn_body": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.055,
+      "position": [0.02, 0.68, 0.18],
+      "scale": [1.3, 0.75, 0.85],
+      "material": {"kind": "physical", "color": "#dcecff", "roughness": 0.28, "metalness": 0.08, "clearcoat": 0.4}
+    },
+    "roof_unicorn_head": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.044,
+      "position": [0.005, 0.715, 0.255],
+      "scale": [0.82, 1.02, 1.15],
+      "material": {"kind": "physical", "color": "#e7f3ff", "roughness": 0.24, "metalness": 0.08, "clearcoat": 0.42}
+    },
+    "roof_unicorn_ear_left": {
+      "op": "primitive",
+      "shape": "cone",
+      "radius": 0.014,
+      "height": 0.045,
+      "position": [-0.025, 0.755, 0.235],
+      "rotation": [0.2, 0, 0.15],
+      "material": {"kind": "physical", "color": "#eaf5ff", "roughness": 0.25, "metalness": 0.08, "clearcoat": 0.35}
+    },
+    "roof_unicorn_ear_right": {
+      "op": "primitive",
+      "shape": "cone",
+      "radius": 0.014,
+      "height": 0.045,
+      "position": [0.025, 0.755, 0.235],
+      "rotation": [0.2, 0, -0.15],
+      "material": {"kind": "physical", "color": "#eaf5ff", "roughness": 0.25, "metalness": 0.08, "clearcoat": 0.35}
+    },
+    "roof_horn": {
+      "op": "primitive",
+      "shape": "cone",
+      "radius": 0.025,
+      "height": 0.23,
+      "position": [0, 0.79, 0.34],
+      "rotation": [0.7, 0, 0],
+      "material": {"kind": "physical", "color": "#c7e4ff", "roughness": 0.2, "metalness": 0.45, "clearcoat": 0.28}
+    },
+    "roof_horn_ring_1": {
+      "op": "primitive",
+      "shape": "torus",
+      "radius": 0.024,
+      "tube": 0.004,
+      "position": [0, 0.74, 0.305],
+      "rotation": [-0.7, 0, 0],
+      "material": {"color": "#8a5bff", "roughness": 0.45, "metalness": 0.0}
+    },
+    "roof_horn_ring_2": {
+      "op": "primitive",
+      "shape": "torus",
+      "radius": 0.019,
+      "tube": 0.004,
+      "position": [0, 0.78, 0.36],
+      "rotation": [-0.7, 0, 0],
+      "material": {"color": "#8a5bff", "roughness": 0.45, "metalness": 0.0}
+    },
+    "roof_horn_ring_3": {
+      "op": "primitive",
+      "shape": "torus",
+      "radius": 0.014,
+      "tube": 0.0035,
+      "position": [0, 0.815, 0.41],
+      "rotation": [-0.7, 0, 0],
+      "material": {"color": "#8a5bff", "roughness": 0.45, "metalness": 0.0}
+    },
+    "roof_horn_tip": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.014,
+      "position": [0, 0.845, 0.455],
+      "material": {"kind": "physical", "color": "#eaf7ff", "roughness": 0.14, "metalness": 0.55, "clearcoat": 0.32}
+    },
+    "roof_tail": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.026,
+      "position": [0.065, 0.686, 0.12],
+      "scale": [0.55, 1.0, 1.6],
+      "material": {"color": "#ff82d7", "roughness": 0.72, "metalness": 0.0}
+    },
+    "window_fluff": {
+      "op": "join",
+      "children": [
+        "fluff_pink_1",
+        "fluff_pink_2",
+        "fluff_blue_1",
+        "fluff_peach_1",
+        "fluff_peach_2"
+      ]
+    },
+    "fluff_pink_1": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.05,
+      "position": [-0.13, 0.39, 0.31],
+      "scale": [1.3, 0.45, 0.8],
+      "material": {"color": "#f99ab4", "roughness": 0.8, "metalness": 0.0}
+    },
+    "fluff_pink_2": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.045,
+      "position": [0.09, 0.39, 0.27],
+      "scale": [1.4, 0.45, 0.85],
+      "material": {"color": "#f4a0ad", "roughness": 0.8, "metalness": 0.0}
+    },
+    "fluff_blue_1": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.038,
+      "position": [0.0, 0.395, 0.17],
+      "scale": [1.2, 0.45, 0.8],
+      "material": {"color": "#9bc0d2", "roughness": 0.8, "metalness": 0.0}
+    },
+    "fluff_peach_1": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.043,
+      "position": [-0.16, 0.39, -0.15],
+      "scale": [1.3, 0.45, 0.8],
+      "material": {"color": "#e99b8b", "roughness": 0.8, "metalness": 0.0}
+    },
+    "fluff_peach_2": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.04,
+      "position": [0.11, 0.39, -0.19],
+      "scale": [1.25, 0.45, 0.8],
+      "material": {"color": "#e4a091", "roughness": 0.8, "metalness": 0.0}
+    }
+  }
+}

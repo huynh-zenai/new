@@ -1,0 +1,27 @@
+# Core AI / LLM client
+openai==2.6.1
+sglang[srt]==0.5.10
+
+# HTTP client (PCG pipeline render_verify + llm fallback path)
+requests==2.32.3
+
+# Image handling
+pillow==11.0.0
+
+nvidia-cutlass==4.2.0.0                                                                                                    
+nvidia-cutlass-dsl==4.4.2                                                                                           
+nvidia-cutlass-dsl-libs-base==4.4.2
+  
+# Web framework
+fastapi==0.135.3
+uvicorn[standard]==0.44.0
+python-multipart==0.0.24
+httpx==0.28.1
+
+# Settings & validation
+pydantic==2.12.5
+pydantic-settings==2.12.0
+PyYAML==6.0.2
+
+# Logging
+loguru==0.7.3

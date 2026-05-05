@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "root": "radial_assembly",
+  "nodes": {
+    "radial_assembly": {
+      "op": "join",
+      "children": ["center", "outer_ring", "elements"]
+    },
+    "center": {
+      "op": "primitive",
+      "shape": "cylinder",
+      "radius": 0.08,
+      "height": 0.06,
+      "position": [0.0, 0.03, 0.0],
+      "material": {
+        "kind": "physical",
+        "color": "#b8b8b8",
+        "roughness": 0.25,
+        "metalness": 0.88,
+        "clearcoat": 0.25
+      }
+    },
+    "outer_ring": {
+      "op": "primitive",
+      "shape": "torus",
+      "radius": 0.24,
+      "tube": 0.018,
+      "position": [0.0, 0.03, 0.0],
+      "rotation": [1.5708, 0.0, 0.0],
+      "material": {
+        "kind": "physical",
+        "color": "#8f8f8f",
+        "roughness": 0.28,
+        "metalness": 0.92,
+        "clearcoat": 0.18
+      }
+    },
+    "elements": {
+      "op": "radial_repeat",
+      "child": "element",
+      "count": 10,
+      "radius": 0.0,
+      "axis": "y",
+      "start_angle": 0.0,
+      "end_angle": 6.283185307179586,
+      "align_to_tangent": false
+    },
+    "element": {
+      "op": "primitive",
+      "shape": "cuboid",
+      "size": [0.16, 0.025, 0.03],
+      "position": [0.12, 0.03, 0.0],
+      "rotation": [0.0, 0.0, 0.1],
+      "material": {
+        "kind": "physical",
+        "color": "#9e9e9e",
+        "roughness": 0.3,
+        "metalness": 0.9,
+        "clearcoat": 0.15
+      }
+    }
+  }
+}

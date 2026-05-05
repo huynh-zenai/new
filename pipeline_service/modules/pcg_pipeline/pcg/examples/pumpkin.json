@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "root": "pumpkin",
+  "textures": {
+    "pumpkin_skin": {
+      "kind": "speckle",
+      "size": 128,
+      "colors": ["#f49a1d", "#be5f00"],
+      "scale": 10.0,
+      "strength": 0.35
+    }
+  },
+  "nodes": {
+    "pumpkin": {
+      "op": "join",
+      "children": ["lobes", "core", "stem_collar", "stem"]
+    },
+    "lobes": {
+      "op": "radial_repeat",
+      "child": "lobe",
+      "count": 10,
+      "radius": 0.14,
+      "axis": "y",
+      "start_angle": 0.0,
+      "end_angle": 6.283185307179586,
+      "align_to_tangent": true
+    },
+    "lobe": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.16,
+      "scale": [1.45, 1.2, 0.58],
+      "material": {
+        "kind": "standard",
+        "color": "#ea7d0b",
+        "roughness": 0.62,
+        "metalness": 0.02,
+        "map": "pumpkin_skin"
+      }
+    },
+    "core": {
+      "op": "primitive",
+      "shape": "sphere",
+      "radius": 0.16,
+      "scale": [0.82, 1.0, 0.82],
+      "material": {
+        "kind": "standard",
+        "color": "#dc7608",
+        "roughness": 0.62,
+        "metalness": 0.02,
+        "map": "pumpkin_skin"
+      }
+    },
+    "stem_collar": {
+      "op": "primitive",
+      "shape": "cylinder",
+      "radius": 0.04,
+      "height": 0.03,
+      "position": [0.0, 0.19, 0.0],
+      "material": {
+        "kind": "standard",
+        "color": "#44681f",
+        "roughness": 0.78,
+        "metalness": 0.03
+      }
+    },
+    "stem": {
+      "op": "lathe",
+      "profile": [
+        [0.0, 0.0],
+        [0.02, 0.0],
+        [0.03, 0.05],
+        [0.025, 0.11],
+        [0.0, 0.11]
+      ],
+      "segments": 10,
+      "position": [0.0, 0.2, 0.0],
+      "rotation": [0.0, 0.0, 0.18],
+      "material": {
+        "kind": "standard",
+        "color": "#2e6b20",
+        "roughness": 0.82,
+        "metalness": 0.02
+      }
+    }
+  }
+}
